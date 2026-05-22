@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia de Sião — Machado de Assis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #f5f0e8;
+      --cream-dk: #e8e0ce;
+      --ink:      #1a1510;
+      --ink-2:    #3d3025;
+      --ink-3:    #6b5a47;
+      --gold:     #b8862a;
+      --gold-lt:  #d4a84b;
+      --rust:     #8b3a2a;
+      --sage:     #4a6741;
+      --paper:    #faf7f0;
+      --shadow:   rgba(26,21,16,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      line-height: 1.75;
+      cursor: default;
+    }
+
+    /* ─── Custom Cursor ─── */
+    body { cursor: none; }
+    #cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    #cursor.hover { transform: translate(-50%, -50%) scale(3); background: var(--rust); }
+
+    /* ─── Noise Overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.6;
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(245, 240, 232, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-dk);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--ink);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+    /* ─── Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 3rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(184,134,42,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(139,58,42,0.06) 0%, transparent 60%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-lines::before, .hero-lines::after {
+      content: '';
+      position: absolute;
+      background: var(--gold);
+      opacity: 0.12;
+    }
+    .hero-lines::before {
+      width: 1px; top: 0; bottom: 0;
+      left: 33.33%;
+    }
+    .hero-lines::after {
+      height: 1px; left: 0; right: 0;
+      top: 60%;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 5px 14px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.0;
+      max-width: 800px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s ease forwards;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink-3);
+      max-width: 520px;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s ease forwards;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--cream-dk);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s ease forwards;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      right: 3rem;
+      writing-mode: vertical-rl;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      opacity: 0;
+      animation: fadeIn 1s 1.5s ease forwards;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 60px;
+      background: var(--gold);
+      animation: growLine 1.5s 1.8s ease forwards;
+      transform-origin: top;
+      transform: scaleY(0);
+    }
+
+    /* ─── Sections ─── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 3rem;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--cream-dk);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .section-head-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head-text p {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── Sobre o Conto ─── */
+    #sobre { border-top: 1px solid var(--cream-dk); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .sobre-text p {
+      margin-bottom: 1.2rem;
+      color: var(--ink-2);
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+
+    .badge {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border: 1px solid;
+    }
+    .badge-gold  { border-color: var(--gold); color: var(--gold); }
+    .badge-rust  { border-color: var(--rust); color: var(--rust); }
+    .badge-sage  { border-color: var(--sage); color: var(--sage); }
+
+    .sobre-aside {
+      background: var(--paper);
+      border: 1px solid var(--cream-dk);
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .aside-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--cream-dk);
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--cream-dk);
+      font-size: 0.88rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-label { color: var(--ink-3); }
+    .fact-val { font-weight: 500; text-align: right; }
+
+    /* ─── História ─── */
+    #historia { background: var(--paper); max-width: 100%; padding: 6rem 0; }
+    #historia .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+    .historia-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .historia-text p { margin-bottom: 1.2rem; color: var(--ink-2); }
+
+    .pullquote {
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 0 1.25rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .pullquote p {
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0 !important;
+    }
+
+    .pullquote cite {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      margin-top: 0.75rem;
+      font-style: normal;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), var(--rust));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.45rem;
+      top: 8px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--cream);
+    }
+
+    .timeline-phase {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: var(--ink-3);
+      line-height: 1.6;
+    }
+
+    /* ─── Personagens ─── */
+    #personagens { border-top: 1px solid var(--cream-dk); }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .char-card {
+      background: var(--paper);
+      border: 1px solid var(--cream-dk);
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: none;
+    }
+
+    .char-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .char-initial {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .char-initial.gold  { background: rgba(184,134,42,0.12); color: var(--gold); }
+    .char-initial.rust  { background: rgba(139,58,42,0.12);  color: var(--rust); }
+    .char-initial.sage  { background: rgba(74,103,65,0.12);  color: var(--sage); }
+
+    .char-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .char-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .char-desc {
+      font-size: 0.92rem;
+      color: var(--ink-3);
+      line-height: 1.65;
+    }
+
+    /* ─── Temas ─── */
+    #temas { background: var(--ink); color: var(--cream); max-width: 100%; padding: 6rem 0; }
+    #temas .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+
+    #temas .section-num { color: rgba(245,240,232,0.1); }
+    #temas .section-head-text h2 { color: var(--cream); }
+
+    .temas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: rgba(245,240,232,0.08);
+    }
+
+    .tema-cell {
+      background: var(--ink);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      cursor: none;
+    }
+
+    .tema-cell:hover { background: rgba(245,240,232,0.04); }
+
+    .tema-icon {
+      width: 40px; height: 40px;
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .tema-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+
+    .tema-desc {
+      font-size: 0.92rem;
+      color: rgba(245,240,232,0.6);
+      line-height: 1.7;
+    }
+
+    /* ─── Contexto ─── */
+    #contexto { border-top: 1px solid var(--cream-dk); }
+
+    .contexto-layout {
+      display: grid;
+      grid-template-columns: 0.6fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .author-portrait {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--paper);
+      border: 1px solid var(--cream-dk);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portrait-frame::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid var(--cream-dk);
+      pointer-events: none;
+    }
+
+    .portrait-monogram {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--cream-dk);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .portrait-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .portrait-dates {
+      font-size: 0.78rem;
+      color: var(--ink-3);
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .contexto-text p { margin-bottom: 1.2rem; color: var(--ink-2); }
+
+    .highlight-box {
+      background: var(--paper);
+      border: 1px solid var(--cream-dk);
+      border-left: 3px solid var(--rust);
+      padding: 1.5rem 2rem;
+      margin: 2rem 0;
+    }
+
+    .highlight-box p { margin: 0 !important; font-style: italic; }
+
+    /* ─── Por que Ler ─── */
+    #porqueler {
+      background: linear-gradient(to bottom right, var(--ink-2) 0%, var(--ink) 100%);
+      color: var(--cream);
+      max-width: 100%;
+      padding: 8rem 0;
+      text-align: center;
+    }
+    #porqueler .inner { max-width: 700px; margin: 0 auto; padding: 0 3rem; }
+
+    #porqueler h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    #porqueler h2 em { color: var(--gold-lt); font-style: italic; }
+
+    #porqueler p {
+      font-size: 1.05rem;
+      color: rgba(245,240,232,0.75);
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      color: var(--gold-lt);
+      line-height: 1.4;
+      margin: 3rem 0;
+      position: relative;
+    }
+
+    .big-quote::before, .big-quote::after {
+      content: '"';
+      font-size: 4rem;
+      color: rgba(212,168,75,0.2);
+      position: absolute;
+      line-height: 1;
+    }
+    .big-quote::before { top: -1rem; left: -1rem; }
+    .big-quote::after  { bottom: -2rem; right: -1rem; content: '"'; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,240,232,0.4);
+      text-align: center;
+      padding: 2.5rem 3rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* ─── Progress Bar ─── */
+    #progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--gold);
+      z-index: 600;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── Reveal Animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Keyframes ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes growLine {
+      from { transform: scaleY(0); }
+      to   { transform: scaleY(1); }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; position: fixed; top: 0; right: 0; bottom: 0; width: 70%; background: var(--paper); flex-direction: column; align-items: flex-start; padding: 5rem 2rem 2rem; gap: 1.5rem; box-shadow: -4px 0 30px var(--shadow); z-index: 400; transition: transform 0.35s ease; transform: translateX(100%); }
+      .nav-links.open { display: flex; transform: translateX(0); }
+      .nav-links a { font-size: 1rem; }
+      .hamburger { display: flex; z-index: 500; position: relative; }
+
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 4rem; }
+
+      .sobre-grid, .historia-layout, .contexto-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .sobre-aside { position: static; }
+      .char-grid { grid-template-columns: 1fr; }
+      .temas-grid { grid-template-columns: 1fr; }
+
+      #historia .inner, #temas .inner, #porqueler .inner { padding: 0 1.5rem; }
+      .hero-meta { gap: 1.5rem; flex-wrap: wrap; }
+      .scroll-hint { display: none; }
+      body { cursor: default; }
+      #cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+
+  <!-- Progress Bar -->
+  <div id="progress"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">Academia de Sião</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#sobre">O Conto</a></li>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#personagens">Personagens</a></li>
+      <li><a href="#temas">Temas</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#porqueler">Por que Ler</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <span class="hero-tag">25 Contos · Machado de Assis</span>
+    <h1 class="hero-title">
+      Academia<br>de Sião
+      <em>ou a Arte de Ser Imortal</em>
+    </h1>
+    <p class="hero-subtitle">Um conto de sátira, vaidade e a ilusão da glória literária</p>
+
+    <div class="hero-meta">
+      <div class="meta-item">
+        <label>Autor</label>
+        <span>Machado de Assis</span>
+      </div>
+      <div class="meta-item">
+        <label>Gênero</label>
+        <span>Conto satírico</span>
+      </div>
+      <div class="meta-item">
+        <label>Tom</label>
+        <span>Irônico · Alegórico</span>
+      </div>
+      <div class="meta-item">
+        <label>Movimento</label>
+        <span>Realismo Brasileiro</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">Rolar para baixo</div>
+  </header>
+
+  <!-- SOBRE O CONTO -->
+  <section id="sobre">
+    <div class="section-header reveal">
+      <div class="section-num">01</div>
+      <div class="section-head-text">
+        <h2>O que é este conto</h2>
+        <p>Descrição e classificação</p>
+      </div>
+    </div>
+
+    <div class="sobre-grid">
+      <div class="sobre-text reveal">
+        <p>"Academia de Sião" é um conto alegórico de Machado de Assis que utiliza um reino fictício e distante — Sião — como espelho para retratar com ironia as ambições literárias, as vaidades intelectuais e os jogos de poder que envolvem academias de letras e institutos culturais.</p>
+        <p>Com sua voz caracteristicamente sardônica, Machado constrói uma narrativa que, ao se disfarçar de história exótica e pitoresca, faz uma crítica mordaz ao universo cultural brasileiro de sua época — e, por extensão, à natureza humana em todas as suas contradições.</p>
+        <p>O conto pertence à tradição da sátira menipéia: usa o fantástico e o distante não para escapar da realidade, mas para revelá-la com maior nitidez e implacabilidade.</p>
+        <div class="badges">
+          <span class="badge badge-gold">Sátira social</span>
+          <span class="badge badge-rust">Alegoria</span>
+          <span class="badge badge-sage">Crítica literária</span>
+          <span class="badge badge-gold">Realismo</span>
+          <span class="badge badge-rust">Ironia machadiana</span>
+        </div>
+      </div>
+
+      <div class="sobre-aside reveal">
+        <p class="aside-title">Ficha do conto</p>
+        <div class="fact-row">
+          <span class="fact-label">Autor</span>
+          <span class="fact-val">Machado de Assis</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Gênero</span>
+          <span class="fact-val">Conto</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Subtipo</span>
+          <span class="fact-val">Satírico / Alegórico</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Cenário</span>
+          <span class="fact-val">Reino fictício de Sião</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Movimento</span>
+          <span class="fact-val">Realismo Brasileiro</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Coletânea</span>
+          <span class="fact-val">25 Contos</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Tom</span>
+          <span class="fact-val">Irônico · Cínico · Elegante</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <div id="historia">
+    <div class="inner">
+      <div class="section-header reveal">
+        <div class="section-num">02</div>
+        <div class="section-head-text">
+          <h2>A história do conto</h2>
+          <p>Enredo e sinopse</p>
+        </div>
+      </div>
+
+      <div class="historia-layout">
+        <div class="historia-text reveal">
+          <p>O conto se passa no reino de Sião, onde se funda uma academia de imortais — uma instituição dedicada às letras e ao saber. A narrativa acompanha a criação e o funcionamento dessa academia, mostrando os bastidores das eleições de membros, as intrigas entre candidatos e a obsessão pelo prestígio da "imortalidade" conferida pela admissão.</p>
+
+          <div class="pullquote">
+            <p>A imortalidade, descobriu-se, era menos uma questão de talento e mais uma arte de sobreviver às intrigas dos vivos.</p>
+            <cite>— paráfrase do espírito machadiano no conto</cite>
+          </div>
+
+          <p>Machado revela, pouco a pouco, que a grandiosidade da academia é sobretudo fachada: os critérios de admissão são obscuros, as vaidades infladam, e o título de "imortal" serve mais ao ego dos eleitos do que à promoção real da cultura e das letras.</p>
+          <p>O desfecho, como é típico de Machado, não resolve nada — e é exatamente nessa irresolutividade que reside a crítica mais afiada: a academia continua, os imortais continuam mortais em seus vícios, e a vida segue sua complicada e pequena marcha.</p>
+        </div>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-phase">Abertura</div>
+            <div class="timeline-title">A fundação da academia</div>
+            <div class="timeline-desc">No reino de Sião surge o projeto de uma academia dedicada às letras — a promessa de um espaço de excelência e imortalidade cultural.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">Desenvolvimento</div>
+            <div class="timeline-title">Os bastidores das eleições</div>
+            <div class="timeline-desc">Candidatos se articulam, fazem alianças e manobras políticas. O talento literário, percebe-se, é apenas um dos critérios — e nem o mais decisivo.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">Clímax</div>
+            <div class="timeline-title">As intrigas se revelam</div>
+            <div class="timeline-desc">A vaidade e o ego dos membros ficam expostos. A "imortalidade" começa a mostrar sua face: um jogo de poder travestido de cultura.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-phase">Desfecho</div>
+            <div class="timeline-title">A irresolutividade machadiana</div>
+            <div class="timeline-desc">Nada muda de fato. A academia segue, os vícios persistem, e o narrador se retira com um sorriso velado — deixando ao leitor o peso da ironia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAGENS -->
+  <section id="personagens">
+    <div class="section-header reveal">
+      <div class="section-num">03</div>
+      <div class="section-head-text">
+        <h2>Figuras do conto</h2>
+        <p>Personagens e suas funções</p>
+      </div>
+    </div>
+
+    <div class="char-grid">
+      <div class="char-card reveal">
+        <div class="char-initial gold">N</div>
+        <div class="char-name">O Narrador</div>
+        <div class="char-role">Voz irônica distanciada</div>
+        <p class="char-desc">Voz irônica e distanciada, típica de Machado. Observa os acontecimentos com um sorriso velado, nunca julgando explicitamente, mas deixando que os próprios fatos revelem o absurdo da situação. É o instrumento perfeito da sátira.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial rust">I</div>
+        <div class="char-name">Os Imortais</div>
+        <div class="char-role">Membros eleitos da academia</div>
+        <p class="char-desc">Membros da academia que zelam mais pelo status do título do que pelo avanço das letras. Representam a vaidade intelectual e a hipocrisia dos círculos culturais de elite — figuras que existem para serem respeitadas, não para criar.</p>
+      </div>
+
+      <div class="char-card reveal">
+        <div class="char-initial sage">C</div>
+        <div class="char-name">Os Candidatos</div>
+        <div class="char-role">Aspirantes à imortalidade</div>
+        <p class="char-desc">Aspirantes à imortalidade que, na corrida pela vaga, expõem suas ambições e fraquezas. Alguns de talento genuíno, outros apenas de audácia — e estes, muitas vezes, vencem. São o espelho da ambição humana sem disfarces.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMAS -->
+  <div id="temas">
+    <div class="inner">
+      <div class="section-header reveal">
+        <div class="section-num">04</div>
+        <div class="section-head-text">
+          <h2>Temas centrais</h2>
+          <p>O que Machado discute</p>
+        </div>
+      </div>
+
+      <div class="temas-grid">
+        <div class="tema-cell reveal">
+          <div class="tema-icon">★</div>
+          <div class="tema-title">Vaidade intelectual</div>
+          <p class="tema-desc">O desejo de ser reconhecido como "imortal" revela o quanto o ego pode superar o amor genuíno pelas letras. A glória se torna um fim em si mesma, esvaziando o propósito da criação artística.</p>
+        </div>
+
+        <div class="tema-cell reveal">
+          <div class="tema-icon">⊛</div>
+          <div class="tema-title">Poder e prestígio</div>
+          <p class="tema-desc">A academia é também um espaço de poder político e social, onde alianças valem mais que o talento. Machado expõe como as instituições culturais replicam as dinâmicas de poder da sociedade maior.</p>
+        </div>
+
+        <div class="tema-cell reveal">
+          <div class="tema-icon">◎</div>
+          <div class="tema-title">Ilusão da glória</div>
+          <p class="tema-desc">A "imortalidade" prometida é uma construção simbólica frágil. Os imortais são tão mortais quanto qualquer um — em seus vícios, suas fraquezas e seu esquecimento inevitável.</p>
+        </div>
+
+        <div class="tema-cell reveal">
+          <div class="tema-icon">⟡</div>
+          <div class="tema-title">Crítica institucional</div>
+          <p class="tema-desc">Machado usa Sião como metáfora velada para criticar instituições culturais brasileiras e seu funcionamento. O distanciamento geográfico é um recurso de segurança — e de eficácia irônica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXTO -->
+  <section id="contexto">
+    <div class="section-header reveal">
+      <div class="section-num">05</div>
+      <div class="section-head-text">
+        <h2>Machado e a sátira</h2>
+        <p>Contexto histórico e literário</p>
+      </div>
+    </div>
+
+    <div class="contexto-layout">
+      <div class="author-portrait reveal">
+        <div class="portrait-frame">
+          <div class="portrait-frame">MA</div>
+          <div class="portrait-name">Machado de Assis</div>
+          <div class="portrait-dates">1839 — 1908</div>
+        </div>
+      </div>
+
+      <div class="contexto-text reveal">
+        <p>Joaquim Maria Machado de Assis (1839–1908) é considerado o maior escritor da literatura brasileira. Filho de um pintor de paredes e de uma lavadeira dos Açores, superou origens humildes, a gagueira, a epilepsia e o preconceito racial para se tornar o nome mais luminoso das letras nacionais.</p>
+
+        <p>Fundador e primeiro presidente da Academia Brasileira de Letras em 1897, Machado conhecia por dentro o universo que satirizava em "Academia de Sião". O recurso ao cenário exótico — o reino de Sião — é uma estratégia clássica da sátira: ao deslocar a crítica para um lugar distante e imaginário, o autor cria a distância segura para apontar o que seria delicado demais dizer diretamente.</p>
+
+        <div class="highlight-box">
+          <p>Machado foi um dos idealizadores da Academia Brasileira de Letras — a mesma instituição que seus contos, de modo velado, tanto ironizavam. Escrever "Academia de Sião" era, de certa forma, rir de si mesmo e de sua própria criação.</p>
+        </div>
+
+        <p>Essa dupla posição — dentro e fora, criador e crítico — é característica da sensibilidade machadiana. Ele nunca se coloca fora do mundo que critica; ao contrário, implica-se nele, tornando a sátira mais complexa e mais honesta.</p>
+
+        <p>O Realismo de Machado não é o registro fiel da realidade burguesa, como em Eça de Queirós. É um Realismo da consciência — penetra a psicologia dos personagens, expõe as motivações ocultas, e encontra no cotidiano mais banal a tragédia mais profunda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE LER -->
+  <div id="porqueler">
+    <div class="inner">
+      <h2 class="reveal">Por que ler<br><em>Academia de Sião</em></h2>
+
+      <div class="big-quote reveal">
+        Ler Machado é ler o Brasil — e ler a humanidade — com olhos que não poupam nem a si mesmos.
+      </div>
+
+      <p class="reveal">Mais de um século depois, "Academia de Sião" permanece perturbadoramente atual. As dinâmicas que Machado descreve — o culto ao prestígio, as eleições travadas por politicagem, a confusão entre fama e mérito — continuam vivas em academias, prêmios literários, universidades e redes sociais.</p>
+
+      <p class="reveal">O conto é uma lição breve e elegante sobre como as instituições humanas, criadas para elevar o espírito, frequentemente terminam servindo às mesmas vaidades que deveriam transcender. E sobre como o desejo de ser lembrado pode ser mais poderoso — e mais destrutivo — do que qualquer criação que deixemos para trás.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Conto pertencente à antologia <span>"25 Contos"</span> de Machado de Assis · Literatura Brasileira do Realismo · 1839–1908</p>
+  </footer>
+
+  <script>
+    // ─── Custom Cursor ───
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .char-card, .tema-cell').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    // ─── Progress Bar ───
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      progress.style.width = scrolled + '%';
+    });
+
+    // ─── Navbar scroll ───
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ─── Hamburger menu ───
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ─── Scroll reveal ───
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ─── Timeline reveal ───
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 150);
+          timelineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    timelineItems.forEach(el => timelineObserver.observe(el));
+
+    // ─── Active nav highlight ───
+    const sections = document.querySelectorAll('section, header, #historia, #temas, #porqueler');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navAnchors.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + id ? 'var(--gold)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>
